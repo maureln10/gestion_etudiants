@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Notes{% endblock %}
+{% block page_heading %}Notes{% endblock %}
+{% block page_subtitle %}Suivez les évaluations et les résultats des étudiants.{% endblock %}
+{% block active_grades %}active{% endblock %}
+
+{% block content %}
+<section class="filter-card">
+    <form method="GET">
+        <div class="field">
+            <label class="filter-label" for="select">Filtrer par matière</label>
+            <select id="select" name="matiere">
+                <option value="">Toutes les matières</option>
+                {% for matiere in matieres %}
+                    <option value="{{ matiere.id }}" {% if request.GET.matiere == matiere.id|stringformat:"s" %}selected{% endif %}>{{ matiere.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="button button-secondary" type="submit"><span class="material-icons-outlined">filter_alt</span>Filtrer</button>
+    </form>
+    <a class="button button-primary" href="{% url 'ajouter_note' %}"><span class="material-icons-outlined">add</span>Ajouter une note</a>
+</section>
+
+<section class="table-card">
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th>Étudiant</th><th>Matière</th><th>Évaluation</th><th>Note / 20</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for note in notes %}
+                    <tr>
+                        <td><span class="student-name"><span class="avatar">{{ note.etudiant.prenom|first|upper }}{{ note.etudiant.nom|first|upper }}</span><span>{{ note.etudiant.nom }} {{ note.etudiant.prenom }}</span></span></td>
+                        <td>{{ note.matiere.nom }}</td>
+                        <td>{{ note.evaluation }}</td>
+                        <td><span class="score">{{ note.valeur }} / 20</span></td>
+                        <td>
+                            <div class="action-group">
+                                <a class="button-icon" href="{% url 'modifier_note' note.id %}" aria-label="Modifier la note" title="Modifier"><span class="material-icons-outlined">edit</span></a>
+                                <form method="POST" action="{% url 'supprimer_note' note.id %}">
+                                    {% csrf_token %}
+                                    <button class="button-icon danger" type="submit" onclick="return confirm('Voulez-vous vraiment supprimer cette note ?');" aria-label="Supprimer la note" title="Supprimer"><span class="material-icons-outlined">delete</span></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty-cell" colspan="5"><span class="empty-state"><span class="material-icons-outlined">grading</span><strong>Aucune note enregistrée</strong><span>Les notes apparaîtront ici après leur saisie.</span></span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

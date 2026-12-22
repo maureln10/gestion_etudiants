@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Matières{% endblock %}
+{% block page_heading %}Matières{% endblock %}
+{% block page_subtitle %}Organisez les matières et leurs coefficients académiques.{% endblock %}
+{% block active_subjects %}active{% endblock %}
+
+{% block content %}
+<section class="filter-card">
+    <form method="GET">
+        <div class="field">
+            <label class="filter-label" for="select">Filtrer par matière</label>
+            <select id="select" name="matiere">
+                <option value="">Toutes les matières</option>
+                {% for matiere in matieres %}
+                    <option value="{{ matiere.id }}" {% if request.GET.matiere == matiere.id|stringformat:"s" %}selected{% endif %}>{{ matiere.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="button button-secondary" type="submit"><span class="material-icons-outlined">filter_alt</span>Filtrer</button>
+    </form>
+    <span class="count-pill"><span class="material-icons-outlined">auto_stories</span>{{ nombre_matiere }} matière{{ nombre_matiere|pluralize }}</span>
+</section>
+
+<div class="section-toolbar">
+    <span class="panel-title">Liste des matières</span>
+    <a class="button button-primary" href="{% url 'ajouter_matiere' %}"><span class="material-icons-outlined">add</span>Ajouter une matière</a>
+</div>
+
+<section class="table-card">
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th>Nom de la matière</th><th>Coefficient</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for matiere in matieres %}
+                    <tr>
+                        <td>{{ matiere.nom }}</td>
+                        <td><span class="coefficient">{{ matiere.coefficient }}</span></td>
+                        <td>
+                            <div class="action-group">
+                                <a class="button-icon" href="{% url 'modifier_matiere' matiere.id %}" aria-label="Modifier la matière" title="Modifier"><span class="material-icons-outlined">edit</span></a>
+                                <form method="POST" action="{% url 'supprimer_matiere' matiere.id %}">
+                                    {% csrf_token %}
+                                    <button class="button-icon danger" type="submit" onclick="return confirm('Voulez-vous vraiment supprimer cette matière ?');" aria-label="Supprimer la matière" title="Supprimer"><span class="material-icons-outlined">delete</span></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="empty-cell" colspan="3"><span class="empty-state"><span class="material-icons-outlined">auto_stories</span><strong>Aucune matière enregistrée</strong><span>Ajoutez une matière pour la retrouver dans vos évaluations.</span></span></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

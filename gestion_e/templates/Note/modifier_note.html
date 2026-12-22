@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Modifier une note{% endblock %}
+{% block page_heading %}Modifier une note{% endblock %}
+{% block page_subtitle %}Mettez à jour une évaluation déjà enregistrée.{% endblock %}
+{% block active_grades %}active{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="back-link">
+        <a class="button button-secondary" href="{% url 'note' %}">
+            <span class="material-icons-outlined">arrow_back</span>
+            Retour aux notes
+        </a>
+    </div>
+
+    <section class="form-panel">
+        <div class="form-panel-header">
+            <h2 class="panel-title">Détails de l’évaluation</h2>
+            <p class="panel-description">Modifiez les informations ci-dessous puis enregistrez.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="etudiant">Étudiant</label>
+
+                <input id="etudiant" type="text"
+                       value="{{ note.etudiant.nom }} {{ note.etudiant.prenom }}"
+                       disabled>
+
+                <input type="hidden"
+                       name="etudiant"
+                       value="{{ note.etudiant_id }}">
+            </div>
+
+            <div class="field">
+                <label for="matiere">Matière</label>
+
+                <input id="matiere" type="text"
+                       value="{{ note.matiere.nom }}"
+                       disabled>
+
+                <input type="hidden"
+                       name="matiere"
+                       value="{{ note.matiere_id }}">
+            </div>
+
+            <div class="field">
+                <label for="evaluation">Évaluation</label>
+
+                <select id="evaluation" name="evaluation" required>
+                    <option value="">Choisir une évaluation</option>
+                    <option value="Devoir 1" {% if note.evaluation == "Devoir 1" %}selected{% endif %}>Devoir 1</option>
+                    <option value="Devoir 2" {% if note.evaluation == "Devoir 2" %}selected{% endif %}>Devoir 2</option>
+                    <option value="Examen" {% if note.evaluation == "Examen" %}selected{% endif %}>Examen</option>
+                    <option value="TP" {% if note.evaluation == "TP" %}selected{% endif %}>TP</option>
+                    <option value="Projet" {% if note.evaluation == "Projet" %}selected{% endif %}>Projet</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="valeur">Note sur 20</label>
+                <input type="number"
+                       id="valeur"
+                       name="valeur"
+                       min="0"
+                       max="20"
+                       step="0.25"
+                       value="{{ note.valeur }}"
+                       required>
+            </div>
+
+            <div class="form-actions">
+                <a class="button button-secondary" href="{% url 'note' %}">Annuler</a>
+
+                <button class="button button-primary" type="submit">
+                    <span class="material-icons-outlined">save</span>
+                    Enregistrer les modifications
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17243a">
+    <title>{% block page_title %}Tableau de bord{% endblock %} · Gestion académique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="{% url 'accueil' %}">
+          <span class="brand-mark"><span class="material-icons-outlined">school</span></span>
+          <span class="brand-copy"><strong>Gestion scolaire</strong><small>Administration académique</small></span>
+        </a>
+
+        <p class="nav-caption">MENU PRINCIPAL</p>
+        <nav class="primary-nav" aria-label="Navigation principale">
+          <a class="nav-link {% block active_home %}{% endblock %}" href="{% url 'accueil' %}">
+            <span class="material-icons-outlined">space_dashboard</span><span>Accueil</span>
+          </a>
+          <a class="nav-link {% block active_students %}{% endblock %}" href="{% url 'etudiant' %}">
+            <span class="material-icons-outlined">groups</span><span>Étudiants</span>
+          </a>
+          <a class="nav-link {% block active_subjects %}{% endblock %}" href="{% url 'matiere' %}">
+            <span class="material-icons-outlined">auto_stories</span><span>Matières</span>
+          </a>
+          <a class="nav-link {% block active_grades %}{% endblock %}" href="{% url 'note' %}">
+            <span class="material-icons-outlined">edit_note</span><span>Notes</span>
+          </a>
+          <a class="nav-link {% block active_results %}{% endblock %}" href="{% url 'resultat' %}">
+            <span class="material-icons-outlined">leaderboard</span><span>Résultats académiques</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="topbar-eyebrow">GESTION ACADÉMIQUE</p>
+            <h1>{% block page_heading %}Tableau de bord{% endblock %}</h1>
+            <p class="topbar-subtitle">{% block page_subtitle %}Suivi des étudiants, des matières et des résultats.{% endblock %}</p>
+          </div>
+        </header>
+
+        {% if messages %}
+          <div class="messages" role="status">
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags|default:'info' }}">
+                <span class="material-icons-outlined">notifications</span>{{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <main class="main-content">
+          {% block content %}{% endblock %}
+        </main>
+        <footer class="app-footer">Gestion académique</footer>
+      </div>
+    </div>
+  </body>
+</html>

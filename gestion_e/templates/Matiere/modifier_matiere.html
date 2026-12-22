@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Modifier une matière{% endblock %}
+{% block page_heading %}Modifier une matière{% endblock %}
+{% block page_subtitle %}Mettez à jour les informations de cette matière.{% endblock %}
+{% block active_subjects %}active{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="back-link"><a class="button button-secondary" href="{% url 'matiere' %}"><span class="material-icons-outlined">arrow_back</span>Retour aux matières</a></div>
+    <section class="form-panel">
+        <div class="form-panel-header"><h2 class="panel-title">{{ matiere.nom }}</h2><p class="panel-description">Ajustez les détails puis enregistrez vos modifications.</p></div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="field"><label for="nom">Nom de la matière</label><input type="text" id="nom" name="nom" value="{{ matiere.nom }}" required></div>
+            <div class="field"><label for="coefficient">Coefficient</label><input type="number" id="coefficient" name="coefficient" value="{{ matiere.coefficient }}" min="1" max="20" required></div>
+            <div class="form-actions"><a class="button button-secondary" href="{% url 'matiere' %}">Annuler</a><button class="button button-primary" type="submit"><span class="material-icons-outlined">save</span>Enregistrer les modifications</button></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

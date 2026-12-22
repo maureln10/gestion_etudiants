@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Ajouter un étudiant{% endblock %}
+{% block page_heading %}Ajouter un étudiant{% endblock %}
+{% block page_subtitle %}Enregistrez un nouvel étudiant dans votre établissement.{% endblock %}
+{% block active_students %}active{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="back-link"><a class="button button-secondary" href="{% url 'etudiant' %}"><span class="material-icons-outlined">arrow_back</span>Retour aux étudiants</a></div>
+    <section class="form-panel">
+        <div class="form-panel-header"><h2 class="panel-title">Informations de l’étudiant</h2><p class="panel-description">Les champs marqués sont nécessaires pour créer le dossier.</p></div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field"><label for="matricule">Matricule</label><input type="text" id="matricule" name="matricule" required placeholder="Entrer un matricule"></div>
+                <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" required placeholder="Entrer un nom"></div>
+                <div class="field"><label for="prenom">Prénoms</label><input type="text" id="prenom" name="prenom" required placeholder="Entrer les prénoms"></div>
+                <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required placeholder="Entrer l'email"></div>
+                <div class="field field-full"><label for="date_naiss">Date de naissance</label><input type="date" id="date_naiss" name="date_naiss" required></div>
+            </div>
+            <div class="form-actions"><a class="button button-secondary" href="{% url 'etudiant' %}">Annuler</a><button class="button button-primary" type="submit"><span class="material-icons-outlined">save</span>Enregistrer</button></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

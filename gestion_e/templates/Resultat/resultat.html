@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Résultats académiques{% endblock %}
+{% block page_heading %}Résultats académiques{% endblock %}
+{% block page_subtitle %}Consultez le relevé et la synthèse des résultats d’un étudiant.{% endblock %}
+{% block active_results %}active{% endblock %}
+
+{% block content %}
+<section class="filter-card result-selector">
+    <form method="GET">
+        <div class="field">
+            <label for="etudiant">Sélectionner un étudiant</label>
+            <select name="etudiant" id="etudiant" required>
+                <option value="">Choisir un étudiant</option>
+                {% for etudiant in etudiants %}
+                    <option value="{{ etudiant.id }}" {% if request.GET.etudiant == etudiant.id|stringformat:"s" %}selected{% endif %}>{{ etudiant.nom }} {{ etudiant.prenom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="button button-primary" type="submit"><span class="material-icons-outlined">search</span>Afficher les résultats</button>
+    </form>
+</section>
+
+{% if request.GET.etudiant %}
+    {% for etudiant in etudiants %}
+        {% if request.GET.etudiant == etudiant.id|stringformat:"s" %}
+            <section class="student-card">
+                <span class="avatar">{{ etudiant.prenom|first|upper }}{{ etudiant.nom|first|upper }}</span>
+                <div class="student-info">
+                    <h3>{{ etudiant.nom }} {{ etudiant.prenom }}</h3>
+                    <p class="student-id">Matricule : {{ etudiant.matricule }}</p>
+                </div>
+            </section>
+        {% endif %}
+    {% endfor %}
+
+    <div class="results-title"><h2 class="panel-title">Détail des résultats</h2></div>
+    <section class="table-card">
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Matière</th><th>Coefficient</th><th>Évaluation</th><th>Note / 20</th></tr></thead>
+                <tbody>
+                    {% for note in notes %}
+                        <tr><td>{{ note.matiere.nom }}</td><td><span class="coefficient">{{ note.matiere.coefficient }}</span></td><td>{{ note.evaluation }}</td><td><span class="score">{{ note.valeur }} / 20</span></td></tr>
+                    {% empty %}
+                        <tr><td class="empty-cell" colspan="4"><span class="empty-state"><span class="material-icons-outlined">insert_chart</span><strong>Aucun résultat disponible</strong><span>Les résultats de cet étudiant apparaîtront ici.</span></span></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="results-title"><h2 class="panel-title">Synthèse académique</h2></div>
+    <section class="results-grid" aria-label="Synthèse académique">
+        <article class="summary-card primary"><span>Moyenne générale</span><strong>{{ moyenne_generale }} / 20</strong></article>
+        <article class="summary-card"><span>Total des coefficients</span><strong>{{ total_coefficients }} / {{ total_coefficients_general }}</strong></article>
+        <article class="summary-card"><span>Rang</span><strong>{{ rang }} / {{ nombre_etudiants }}</strong></article>
+        <article class="summary-card"><span>Décision académique</span><strong>{{ decision|default:"En attente" }}</strong></article>
+    </section>
+{% else %}
+    <div class="hint-card"><span class="material-icons-outlined">info</span><span>Veuillez sélectionner un étudiant pour consulter ses résultats.</span></div>
+{% endif %}
+{% endblock %}

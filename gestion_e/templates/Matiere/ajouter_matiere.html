@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Ajouter une matière{% endblock %}
+{% block page_heading %}Ajouter une matière{% endblock %}
+{% block page_subtitle %}Créez une matière et définissez son coefficient académique.{% endblock %}
+{% block active_subjects %}active{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="back-link"><a class="button button-secondary" href="{% url 'matiere' %}"><span class="material-icons-outlined">arrow_back</span>Retour aux matières</a></div>
+    <section class="form-panel">
+        <div class="form-panel-header"><h2 class="panel-title">Détails de la matière</h2><p class="panel-description">Renseignez le nom et le coefficient de la matière.</p></div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="field"><label for="nom">Nom de la matière</label><input type="text" id="nom" name="nom" placeholder="Exemple : Python" required></div>
+            <div class="field"><label for="coefficient">Coefficient</label><input type="number" id="coefficient" name="coefficient" value="1" min="1" max="20" required></div>
+            <div class="form-actions"><a class="button button-secondary" href="{% url 'matiere' %}">Annuler</a><button class="button button-primary" type="submit"><span class="material-icons-outlined">save</span>Enregistrer la matière</button></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

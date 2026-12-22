@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Ajouter une note{% endblock %}
+{% block page_heading %}Ajouter une note{% endblock %}
+{% block page_subtitle %}Enregistrez une évaluation pour un étudiant et une matière.{% endblock %}
+{% block active_grades %}active{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="back-link"><a class="button button-secondary" href="{% url 'note' %}"><span class="material-icons-outlined">arrow_back</span>Retour aux notes</a></div>
+    <section class="form-panel">
+        <div class="form-panel-header"><h2 class="panel-title">Détails de l’évaluation</h2><p class="panel-description">Sélectionnez un étudiant, une matière et renseignez sa note.</p></div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="field">
+                <label for="etudiant">Étudiant</label>
+                <select id="etudiant" name="etudiant" required>
+                    <option value="">Choisir un étudiant</option>
+                    {% for etudiant in etudiants %}<option value="{{ etudiant.id }}">{{ etudiant.nom }} {{ etudiant.prenom }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="matiere">Matière</label>
+                <select id="matiere" name="matiere" required>
+                    <option value="">Choisir une matière</option>
+                    {% for matiere in matieres %}<option value="{{ matiere.id }}">{{ matiere.nom }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="evaluation">Type d’évaluation</label>
+                <select id="evaluation" name="evaluation" required>
+                    <option value="">Choisir une évaluation</option>
+                    <option value="Devoir 1">Devoir 1</option>
+                    <option value="Devoir 2">Devoir 2</option>
+                    <option value="Examen">Examen</option>
+                    <option value="TP">TP</option>
+                    <option value="Projet">Projet</option>
+                </select>
+            </div>
+            <div class="field"><label for="valeur">Note sur 20</label><input type="number" id="valeur" name="valeur" min="0" max="20" step="0.25" placeholder="Exemple : 15.5" required></div>
+            <div class="form-actions"><a class="button button-secondary" href="{% url 'note' %}">Annuler</a><button class="button button-primary" type="submit"><span class="material-icons-outlined">save</span>Enregistrer la note</button></div>
+        </form>
+    </section>
+</div>
+{% endblock %}
